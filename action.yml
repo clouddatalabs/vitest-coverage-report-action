@@ -52,6 +52,10 @@ inputs:
     required: false
     description: 'Number of decimal places to show in comparison percentages. This is especially useful in large projects where even small percentage changes can represent significant coverage differences, such as entire test suites being added or removed. Uses 2 by default.'
     default: '2'
+  file-coverage-expanded:
+    required: false
+    description: 'If true, the file coverage details will be expanded by default instead of collapsed.'
+    default: 'false'
 runs:
   using: 'node24'
   main: 'dist/index.js'

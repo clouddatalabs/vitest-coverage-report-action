@@ -14,6 +14,7 @@ import { parseThresholdIcons } from "./parseThresholdIcons";
 
 type Options = {
 	fileCoverageMode: FileCoverageMode;
+	fileCoverageExpanded: boolean;
 	jsonFinalPath: string;
 	jsonSummaryPath: string;
 	jsonSummaryComparePath: string | null;
@@ -137,8 +138,11 @@ async function readOptions(octokit: Octokit): Promise<Options> {
 		core.getInput("comparison-decimal-places"),
 	);
 
+	const fileCoverageExpanded = core.getBooleanInput("file-coverage-expanded");
+
 	return {
 		fileCoverageMode,
+		fileCoverageExpanded,
 		jsonFinalPath,
 		jsonSummaryPath,
 		jsonSummaryComparePath,
